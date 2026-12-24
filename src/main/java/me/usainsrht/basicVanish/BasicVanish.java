@@ -4,6 +4,7 @@ import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.LifecycleEventManager;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import me.usainsrht.basicVanish.listeners.AdvancementListener;
+import me.usainsrht.basicVanish.listeners.DeathListener;
 import me.usainsrht.basicVanish.listeners.JoinListener;
 import me.usainsrht.basicVanish.listeners.QuitListener;
 import net.kyori.adventure.bossbar.BossBar;
@@ -64,6 +65,7 @@ public final class BasicVanish extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new JoinListener(this), this);
         getServer().getPluginManager().registerEvents(new QuitListener(this), this);
         getServer().getPluginManager().registerEvents(new AdvancementListener(this), this);
+        getServer().getPluginManager().registerEvents(new DeathListener(this), this);
     }
 
     @Override
