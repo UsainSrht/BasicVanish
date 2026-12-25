@@ -14,6 +14,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -24,6 +25,8 @@ import java.util.List;
 import java.util.UUID;
 
 public final class BasicVanish extends JavaPlugin {
+
+    public static final String VANISHED_METADATA_KEY = "vanished";
 
     private static BasicVanish instance;
 
@@ -93,11 +96,13 @@ public final class BasicVanish extends JavaPlugin {
     }
 
     public void enterVanish(Player player) {
+        player.setMetadata(VANISHED_METADATA_KEY, new FixedMetadataValue(this, true));
         hideFromEveryone(player);
         player.showBossBar(vanishedBossBar);
     }
 
     public void leaveVanish(Player player) {
+        player.removeMetadata(VANISHED_METADATA_KEY, this);
         showPlayerToEveryone(player);
         player.hideBossBar(vanishedBossBar);
     }
